@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+       .bg img{
+        height: 200px;
+        width: 200px;
+       }
+    </style>
+</head>
+<body>
+    <div class="bg">
+        <img src="https://png.pngtree.com/png-clipart/20241110/original/pngtree-indian-police-officer-in-uniform-on-transparent-background-png-image_16893555.png" alt="img"id="img">
+        <p id="p">Doctor</p>
+        <input type="text" id="input" placeholder="Enter Your Name">
+        <button id="btn">Submit</button>
+        <p id="p1"></p>
+    </div>
+    <script>
+        
+    let array=[
+        {url:"https://png.pngtree.com/png-clipart/20241110/original/pngtree-indian-police-officer-in-uniform-on-transparent-background-png-image_16893555.png",
+        text:"Police"
+        },
+        {url:"https://static.vecteezy.com/system/resources/thumbnails/020/314/493/small_2x/doctor-kids-boy-characters-mascot-free-vector.jpg",
+        text:"Doctor"
+        },
+        {url:"https://img.freepik.com/premium-vector/cute-cartoon-male-engineer-characters_297344-109.jpg",
+        text:"Engineer"
+        },
+        {url:"https://play-lh.googleusercontent.com/EX6jTQW25Tg17OrbeQJk7OjELqK0Un1RaJsYavBQKZFXMnABy2bokpHnSi2gkhVGdY9g",
+        text:"Security"
+        },
+        {url:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTINg9ePSX1XenC17-YyC53FE3fBSru8tyR9g&s",
+        text:"Army"
+        },
+        {url:"https://png.pngtree.com/png-clipart/20240403/original/pngtree-plumber-man-with-plumbing-tools-png-image_14745785.png",
+        text:"Plumber"
+        },
+        {url:"https://www.shutterstock.com/image-vector/bus-driver-wand-icon-isolated-600nw-2600303135.jpg",
+        text:"Driver"
+        },
+    ]
+    let img=document.getElementById("img")
+    let p=document.getElementById("p")
+    let p1=document.getElementById("p1")
+    let input=document.getElementById("input")
+    let btn=document.getElementById("btn")
+    let count=0;
+    btn.onclick=function(){
+        p1.textContent=""
+         if(input.value==""){
+           alert("Invalid");
+           return
+        }
+       let time=setInterval(function(){
+       let random=Math.ceil(Math.random()*array.length-1)
+        img.src=array[random].url
+        p.textContent=array[random].text
+        count++;
+        if(count==50){
+            clearInterval(time);
+            count=0;
+            p1.textContent=input.value +" "+"Future goal is to become a"+" "+array[random].text;
+            input.value=""
+        }
+       },100)
+        
+    }
+    </script>
+</body>
+</html>
